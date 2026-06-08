@@ -2,10 +2,6 @@
 
 A multi-user kanban board where every change syncs live across all connected clients. Move a card in one browser and it moves in everyone else's within ~100 ms. Built to demonstrate WebSocket state synchronization, optimistic UI, and reconnect handling — the parts of full-stack work a CRUD app doesn't exercise.
 
-> **Add a GIF here** showing two browser windows side by side: drag a card in the left window, watch it move in the right. This is the first thing a reviewer should see.
-
-**Live demo:** _add your deployed URL_ · **Stack:** Next.js · Node + Socket.IO · Postgres + Prisma · Docker
-
 ---
 
 ## What it demonstrates
