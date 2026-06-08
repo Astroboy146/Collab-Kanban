@@ -1,0 +1,72 @@
+// Collaborative Kanban — data model
+// `position` is a Float so cards/columns can be reordered by averaging
+// neighbour positions instead of reindexing the whole list on every move.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime @default(now())
+
+  ownedBoards  Board[]      @relation("BoardOwner")
+  memberships  Membership[]
+}
+
+model Board {
+  id        String   @id @default(cuid())
+  name      String
+  ownerId   String
+  createdAt DateTime @default(now())
+
+  owner    User         @relation("BoardOwner", fields: [ownerId], references: [id], onDelete: Cascade)
+  columns  Column[]
+  members  Membership[]
+}
+
+model Membership {
+  id      String @id @default(cuid())
+  boardId String
+  userId  String
+  role    String @default("editor") // "owner" | "editor"
+
+  board Board @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([boardId, userId])
+}
+
+model Column {
+  id        String   @id @default(cuid())
+  boardId   String
+  title     String
+  position  Float
+  createdAt DateTime @default(now())
+
+  board Board  @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  cards Card[]
+
+  @@index([boardId])
+}
+
+model Card {
+  id          String   @id @default(cuid())
+  columnId    String
+  title       String
+  description String   @default("")
+  position    Float
+  createdAt   DateTime @default(now())
+
+  column Column @relation(fields: [columnId], references: [id], onDelete: Cascade)
+
+  @@index([columnId])
+}

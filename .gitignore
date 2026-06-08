@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.env
+.env.local
+server/.env
+web/.env.local
+dist/
+*.log
